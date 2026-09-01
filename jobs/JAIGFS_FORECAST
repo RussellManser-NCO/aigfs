@@ -28,10 +28,12 @@ export SETEVENTSH=${USHaigfs}/set_event.sh
 export MAILTO=${MAILTO:-'nco.spa@noaa.gov'}
 
 # Locations of incoming data
-export COMIN=${COMIN:-$(compath.py ${envir}/$NET/$aigfs_ver)}/$RUN.$PDY/$cyc/model/atmos/init
+export COMIN=${COMROOT}/$NET/$RUN.$PDY/$cyc/model/atmos/init
+#export COMIN=${COMIN:-$(compath.py ${envir}/$NET/$aigfs_ver)}/$RUN.$PDY/$cyc/model/atmos/init
 
 # Locations of outgoing data
-export COMOUT=${COMOUT:-$(compath.py -o $NET/$aigfs_ver/$RUN.$PDY)}/${cyc}/model/atmos/grib2
+export COMOUT=${COMROOT}/$NET/$RUN.$PDY/$cyc/model/atmos/grib2
+#export COMOUT=${COMOUT:-$(compath.py -o $NET/$aigfs_ver/$RUN.$PDY)}/${cyc}/model/atmos/grib2
 
 # Create output directories
 mkdir -p $COMOUT

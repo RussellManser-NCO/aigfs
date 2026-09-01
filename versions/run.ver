@@ -11,7 +11,3 @@ export prod_util_ver=2.0.14
 export user_short=${USER/_hpc_noaa_gov/}
 export DATAROOT=/lfs/scratch/${user_short}/tmp
 export COMROOT=/lfs/scratch/${user_short}/com
-export COMINgfs=${COMROOT}/gfs
-export COMINgfsm1=${COMINgfs}
-export COMINgfsm2=${COMINgfs}
-export COMOUT=${COMROOT}/aigfs
