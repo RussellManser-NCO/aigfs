@@ -6,15 +6,14 @@
 #SBATCH --nodes=1
 #SBATCH --tasks=128
 #SBATCH -v
+#SBATCH -o %%x.o%%j
 
 export model=aigfs
 
-source ${HOMEaigfs}/versions/run.ver
-#%include <head.h>
-#%include <envir-p1.h>
+%include <head.h>
+%include <envir-p1.h>
 
-export cyc="12"
-export jobid="${SLURM_JOB_NAME/'%CYC%'/${cyc}}.${SLURM_JOB_ID}"
+export cyc="%CYC%"
 
 module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-intel-2021.10.0/modules_flat/Core
 
@@ -22,14 +21,10 @@ source /opt/intel/oneapi/modulefiles-setup.sh --force
 module load wgrib2/${wgrib2_ver:?}
 module load libjpeg/${libjpeg_ver:?}
 
-module use /lfs/work/russell_manser/modulefiles
-module load prod_util/${prod_util_ver:?}
-
 source ${HOMEaigfs}/venv/bin/activate
 
 module list
 
-export SENDECF="NO"
 ${HOMEaigfs}/jobs/JAIGFS_FORECAST
 
 if [[ $? -ne 0 ]]; then
@@ -38,11 +33,11 @@ if [[ $? -ne 0 ]]; then
     exit
 fi
 
-#%include <tail.h>
-#%manual
+%include <tail.h>
+%manual
 ###############################################################################
 #
 #  PURPOSE: Run a machine learning forecast with GFS inputs
 #
 ###############################################################################
-#%end
+%end
