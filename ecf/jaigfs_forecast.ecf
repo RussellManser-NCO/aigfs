@@ -30,6 +30,7 @@ source ${HOMEaigfs}/venv/bin/activate
 
 module list
 
+export SENDECF="NO"
 ${HOMEaigfs}/jobs/JAIGFS_FORECAST
 
 if [[ $? -ne 0 ]]; then

@@ -349,7 +349,6 @@ class AsyncGrib2Writer:
             self.abort()
         return False
 
-
 if __name__ == "__main__":
     
     table_file = "tables.json"
