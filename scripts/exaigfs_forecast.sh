@@ -3,6 +3,9 @@ set -x
 
 echo "Starting $0"
 
+export JAX_COMPILATION_CACHE_DIR=${HOMEaigfs}/parm/jax_cache
+export JAX_ENABLE_COMPILATION_CACHE=true
+
 mkdir -p ${DATA}/data
 mkdir -p ${DATAshared}/output
 
