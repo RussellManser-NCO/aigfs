@@ -9,3 +9,10 @@ export gfs_ver="v16.3"
 export user_short=${USER/_hpc_noaa_gov/}
 export DATAROOT=/lfs/scratch/${user_short}/tmp
 export COMROOT=/lfs/scratch/${user_short}/com
+
+export COMINgfs=/lfs/scratch/russell_manser/com/gfs/${gfs_ver}
+export COMINgfsm1=/lfs/scratch/russell_manser/com/gfs/${gfs_ver}
+export COMINgfsm2=/lfs/scratch/russell_manser/com/gfs/${gfs_ver}
+
+export COMOUT=/lfs/scratch/russell_manser/com/aigfs/v1.1/aigfs.20260830
+export COMIN=/lfs/scratch/russell_manser/com/aigfs/v1.1
