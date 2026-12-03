@@ -9,8 +9,6 @@
 #SBATCH -v
 #SBATCH -o %%x.o%%j
 
-set -x
-
 export model=aigfs
 
 %include <head.h>
