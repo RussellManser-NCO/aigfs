@@ -159,6 +159,13 @@ class Grib2Writer:
         grib2_out_sfc.close()
         grib2_out_pres.close()
 
+        # Release post job to create index files and copy files to COM
+        if os.environ.get("SENDECF", "NO"):
+            SETEVENTSH = os.environ.get("SETEVENTSH")
+            cmd = [SETEVENTSH, f"{lead:03d}"]
+            print(f"Running shell subprocess {cmd}")
+            subprocess.run(cmd, check=True)
+
 
 # Each worker packs one lead time single-threaded
 _WORKER_THREAD_ENV = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")
