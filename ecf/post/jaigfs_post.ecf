@@ -7,31 +7,26 @@
 #SBATCH --tasks=1
 #SBATCH --mem=4GB
 #SBATCH -v
+#SBATCH -o %%x.o%%j
 
 export model=aigfs
 
-source ${HOMEaigfs}/versions/run.ver
-#%include <head.h>
-#%include <envir-p1.h>
+%include <head.h>
+%include <envir-p1.h>
 
-export cyc="12"
+export cyc=%CYC%
 export fh=%FHR%
-export jobid="${SLURM_JOB_NAME/'%CYC%'/${cyc}}.${SLURM_JOB_ID}"
 
 module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-intel-2021.10.0/modules_flat/Core
 
 source /opt/intel/oneapi/modulefiles-setup.sh --force
-module load intel/${intel_ver:?}
 module load wgrib2/${wgrib2_ver:?}
-
-module use /lfs/work/russell_manser/modulefiles
-module load prod_util/${prod_util_ver:?}
 
 source ${HOMEaigfs}/venv/bin/activate
 
 module list
 
-echo "${HOMEaigfs}/jobs/JAIGFS_POST"
+${HOMEaigfs}/jobs/JAIGFS_POST
 
 if [[ $? -ne 0 ]]; then
     ecflow_client --msg="***JOB ${ECF_NAME} ERROR RUNNING J-SCRIPT"

@@ -1,11 +1,13 @@
-#PBS -N aigfs_cleanup_%CYC%
-#PBS -j oe
-#PBS -S /bin/bash
-#PBS -q %QUEUE%
-#PBS -l walltime=00:05:00
-#PBS -A %PROJ%-%PROJENVIR%
-#PBS -l place=shared,select=1:ncpus=1:mem=2GB
-#PBS -l debug=true
+#!/bin/bash
+#SBATCH -J aigfs_cleanup_%CYC%
+#SBATCH -p compute
+#SBATCH -t 00:05:00
+###SBATCH -A %PROJ%-%PROJENVIR%
+#SBATCH --nodes=1
+#SBATCH --tasks=1
+#SBATCH --mem=2GB
+#SBATCH -v
+#SBATCH -o %%x.o%%j
 
 export model=aigfs
 
