@@ -1,0 +1,53 @@
+#!/bin/bash
+#SBATCH -J aigfs_forecast_%CYC%
+#SBATCH -p gpu
+#SBATCH -t 01:30:00
+###SBATCH -A %PROJ%-%PROJENVIR%
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+#SBATCH --gres=gpu:a100:1
+#SBATCH -v
+
+export model=aigfs
+
+source /lfs/work/russell_manser/software/aigfs.nimbus/versions/run.ver
+#%include <head.h>
+#%include <envir-p1.h>
+
+export cyc="12"
+export jobid="${SLURM_JOB_NAME/'%CYC%'/${cyc}}.${SLURM_JOB_ID}"
+
+module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-2026.1.0/modules_flat/Core
+module use /lfs/work/alexander_richert/stack/spack-stack/envs/cuda/modules/Core
+
+source /opt/intel/oneapi/modulefiles-setup.sh --force
+module load wgrib2/${wgrib2_ver:?}
+#module load libjpeg/${libjpeg_ver:?}
+module load libjpeg_turbo/${libjpeg_turbo_ver:?}
+module load cuda/${cuda_ver:?}
+
+module use /lfs/work/russell_manser/modulefiles
+module load prod_util/${prod_util_ver:?}
+
+source ${HOMEaigfs}/venv/bin/activate
+
+module list
+
+export SENDECF="NO"
+${HOMEaigfs}/jobs/JAIGFS_FORECAST
+
+if [[ $? -ne 0 ]]; then
+    echo "ecflow_client --msg="*** JOB ${ECF_NAME} ERROR RUNNING J-SCRIPT""
+    echo "ecflow_client --abort"
+    exit
+fi
+
+#%include <tail.h>
+#%manual
+###############################################################################
+#
+#  PURPOSE: Run a machine learning forecast with GFS inputs
+#
+###############################################################################
+#%end
