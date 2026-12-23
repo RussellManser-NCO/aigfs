@@ -48,7 +48,7 @@ mkdir -p "${TMPDIR}"
 
 # Start creating the venv
 #python3 -m virtualenv --relocatable "${venv_dir}" # virtualenv version < 20.0
-/lfs/work/alexander_richert/stack/spack/var/spack/environments/python-3_12/.spack-env/view/bin/python -m venv "${venv_dir}"
+python3 -m venv "${venv_dir}"
 source "${venv_dir}/bin/activate"
 
 # Prepare the venv requirements.txt file and save it in venv
