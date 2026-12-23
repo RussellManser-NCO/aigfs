@@ -1,15 +1,16 @@
 export intel_ver=2021.10.0
-export wgrib2_ver=3.8.0
-export python_ver=3.12.13
-export libjpeg_ver=3.1.3
-export cuda_ver="12.9.1"
+export wgrib2_ver=3.8.0-k72xhuw
+export python_ver=3.12.13-w4utysi
+export libjpeg_turbo_ver=3.1.3-uybghll
+export cuda_ver=12.9.1-xmmfu7e
 
 export gfs_ver="v16.3"
 
-COMROOT=/lfs/scratch/ops/prod/com
-export COMINgfs=${COMROOT}/gfs/${gfs_ver}
-export COMINgfsm1=${COMROOT}/gfs/${gfs_ver}
-export COMINgfsm2=${COMROOT}/gfs/${gfs_ver}
+COMROOTgfs=/lfs/ops/prod/models/gfs/${gfs_ver}/output
+export COMINgfs=${COMROOTgfs}
+export COMINgfsm1=${COMROOTgfs}
+export COMINgfsm2=${COMROOTgfs}
 
-export COMOUT=${COMROOT}/aigfs/v1.1/aigfs.20260830
-export COMIN=${COMROOT}/aigfs/v1.1
+COMROOTaigfs=/lfs/ops/prod/models/aigfs/v1.1/output
+export COMOUT=${COMROOTaigfs}/aigfs.20260830
+export COMIN=${COMROOTaigfs}

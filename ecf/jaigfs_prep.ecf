@@ -16,11 +16,9 @@ export model=aigfs
 
 export cyc=%CYC%
 
-module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-intel-2021.10.0/modules_flat/Core
-
 source /opt/intel/oneapi/modulefiles-setup.sh --force
 module load wgrib2/${wgrib2_ver:?}
-module load libjpeg/${libjpeg_ver:?}
+module load libjpeg-turbo/${libjpeg_turbo_ver:?}
 
 source ${HOMEaigfs}/venv/bin/activate
 
