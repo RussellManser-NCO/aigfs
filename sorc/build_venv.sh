@@ -18,12 +18,12 @@ source /opt/intel/oneapi/modulefiles-setup.sh
 export PATH=$PATH:/opt/intel/oneapi/mpi/2021.18/bin
 module use  /opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi/
 module load 2021.18
-module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-intel-2021.10.0/modules_flat/Core
+module use /lfs/ops/prod/modules/modulefiles/spack/core/flat/Core
+module use /lfs/ops/prod/modules/modulefiles/spack/sci/flat/Core
 module load "g2c/${g2c_ver:?}"
 
 #build GPU version
-module use /lfs/work/alexander_richert/stack/spack/var/spack/environments/cuda/modules_flat/linux-rocky9-x86_64/Core
-module load cuda/12.9.1-3hoj3a5
+module load cuda/${cuda_ver:?}
 
 module list
 
