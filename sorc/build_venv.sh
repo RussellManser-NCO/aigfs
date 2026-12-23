@@ -30,9 +30,9 @@ module list
 set -ux
 
 # Needed for grib2io
-export G2C_DIR="${g2c_ROOT}"
+export G2C_DIR="${G2C_ROOT}"
 # g2C installed modulefile from spack-stack prepends to LD_LIBRARY_PATH.  TODO: Remove
-LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+${LD_LIBRARY_PATH}:}${g2c_ROOT}/lib64"
+LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+${LD_LIBRARY_PATH}:}${G2C_ROOT}/lib64"
 export LD_LIBRARY_PATH
 
 # Target venv path
