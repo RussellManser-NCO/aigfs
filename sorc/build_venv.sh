@@ -21,6 +21,7 @@ module load 2021.18
 module use /lfs/ops/prod/modules/modulefiles/spack/core/flat/Core
 module use /lfs/ops/prod/modules/modulefiles/spack/sci/flat/Core
 module load "g2c/${g2c_ver:?}"
+module load python/${python_ver:?}
 
 #build GPU version
 module load cuda/${cuda_ver:?}
