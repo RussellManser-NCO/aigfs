@@ -14,3 +14,5 @@ export COMINgfsm2=${COMROOTgfs}
 COMROOTaigfs=/lfs/ops/prod/models/aigfs/v1.1/output
 export COMOUT=${COMROOTaigfs}/aigfs.20260830
 export COMIN=${COMROOTaigfs}
+
+export DATAROOT=/lfs/ops/prod/models/aigfs/v1.1/tmp
