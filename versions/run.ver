@@ -1,5 +1,5 @@
 export intel_ver=2021.10.0
-export wgrib2_ver=3.8.0-k72xhuw
+export wgrib2_ver=3.8.0-hfrtqju
 export python_ver=3.12.13-w4utysi
 export libjpeg_turbo_ver=3.1.3-uybghll
 export cuda_ver=12.9.1-xmmfu7e
